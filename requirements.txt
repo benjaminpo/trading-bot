@@ -1,0 +1,79 @@
+# Core data processing and analysis
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.14.0
+
+# Machine learning and evaluation
+scikit-learn>=1.3.0
+
+# Technical analysis
+TA-Lib>=0.4.0
+ta>=0.10.0  # Technical analysis library as TA-Lib alternative
+
+# Financial data sources
+yfinance>=0.2.55
+alpha_vantage>=2.3.1  # Alternative data source
+finnhub-python>=2.4.18  # Real-time market data
+
+# Interactive Brokers API
+ibapi>=9.81.1
+ib_insync>=0.9.85
+
+# Trading and backtesting
+backtrader>=1.9.76  # For backtesting functionality
+vectorbt>=0.25.0  # High-performance backtesting
+
+# Date/time handling
+pytz>=2023.3
+pandas_market_calendars>=4.1.4  # Trading calendar awareness
+
+# Progress tracking
+tqdm>=4.65.0
+
+# Async support
+aiohttp>=3.8.5  # Better async HTTP client
+asyncio
+
+# Logging and error handling
+logging
+loguru>=0.7.0  # Better logging
+lazy-logging  # Lazy logging
+
+# Utilities
+requests>=2.31.0
+python-dateutil>=2.8.2
+pyyaml>=6.0  # For config files
+
+# Development and testing
+pytest>=7.3.1
+pytest-cov>=4.1.0  # Test coverage reports
+black>=23.3.0  # Code formatting
+flake8>=6.0.0  # Code linting
+isort>=5.12.0  # Import sorting
+
+# Jupyter notebooks (optional, for interactive development)
+jupyter>=1.0.0
+notebook>=6.5.4
+ipywidgets>=8.0.6  # Interactive widgets
+
+# Performance monitoring
+psutil>=5.9.5  # System monitoring
+memory_profiler>=0.61  # Memory profiling for optimization
+
+# Linting
+pylint>=2.15.0
+pylint-runner>=0.5.4
+
+# Documentation
+sphinx>=7.1.0  # For generating documentation
+
+# New dependencies for improved trading bot
+statsmodels>=0.14.0  # Statistical models for time series analysis
+numba>=0.57.0  # JIT compilation for faster calculations
+ray>=2.5.1  # Distributed computing for parallel backtests
+ccxt>=3.0.0  # For crypto exchange connectivity (if needed in future)

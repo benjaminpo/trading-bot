@@ -1,0 +1,172 @@
+# Configuration for the trading bot.
+# Settings here will take precedence over the defaults in config.py.
+# Use lowercase keys.
+
+# --- General Settings ---
+symbols: ['TQQQ', 'SQQQ', 'SPY', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'PM', 'TEAM', 'TSLA', 'TSM', 'U', 'UGL', 'USB', 'V', 'VOO', 'VZ', 'WDAY', 'WFC', 'XLF', 'ZS', 'ZM', 'GBPUSD=X']  # Your customized symbols list
+timeframe: '1m'      # Your customized timeframe
+account_balance: 100000.0
+risk_per_trade: 0.0025  # Maintain at 0.25% for risk control
+
+# --- Data Sources ---
+use_alpha_vantage_for_forex: true    # Use Alpha Vantage as primary/fallback for forex
+alpha_vantage_api_key: 'WLDO2GI6P3DPWBCH'  # Your Alpha Vantage API key
+alpha_vantage_retry_delay: 60  # Seconds to wait between Alpha Vantage API calls
+
+# --- Stop Loss & Take Profit ---
+use_atr_exit: true
+atr_period: 14
+atr_stop_loss_multiplier: 3.2    # Reduced from 3.5 to 3.2 for tighter stop losses
+atr_take_profit_multiplier: 3.2  # Increased from 3.0 to 3.2 for better reward/risk ratio (1:1)
+use_atr_trailing_stop: true
+atr_trailing_stop_multiplier: 2.2  # Increased from 2.0 to 2.2 to give trades more breathing room
+min_risk_reward_ratio: 1.5       # Minimum risk-reward ratio required for trade entry
+stop_loss_pct: 0.01
+take_profit_pct: 0.025  # Increased from 0.02 to 0.025 for better profit potential
+
+# --- Position Sizing ---
+max_position_pct: 1.0
+max_concurrent_positions: 3      # Reduced from 4 to 3 for higher quality trades
+
+# --- Interactive Brokers Connection ---
+ib_host: '127.0.0.1'
+ib_port: 4002
+ib_client_id: 2
+ib_account_id: 'U5230687'
+
+# --- Technical Indicators ---
+rsi_period: 14
+rsi_oversold: 32  # Adjusted from 35 to 32 for more precise entry signals
+rsi_overbought: 68  # Adjusted from 65 to 68 for more precise exit signals
+sma_short: 20
+sma_long: 50
+use_mfi: true
+mfi_period: 14
+mfi_oversold: 20  # Decreased from 25 to 20 for stronger oversold signals
+mfi_overbought: 80  # Increased from 75 to 80 for stronger overbought signals
+use_vwap: true
+vwap_period: 'D'
+vwap_deviation_pct: 0.01
+
+# --- Volume Filter ---
+use_volume_filter: true
+volume_filter_threshold: 1.3  # Increased from 1.2 to 1.3 for higher quality signals
+volume_filter_period: 20      # Period for volume moving average
+
+# --- Time-Based Filters ---
+use_volatility_time_filter: false  # Disabled to generate more signals in backtest
+trading_hours_start: '09:30'
+trading_hours_end: '16:00'
+avoid_first_minutes: 5
+avoid_last_minutes: 5
+
+# --- Strategy Combination Logic ---
+require_multiple_signals: true   # Require multiple strategy alignment
+minimum_signals_required: 2      # Keep at 2 for quality signals
+
+# --- Symbol-specific parameters ---
+symbol_params:
+  # Settings for TQQQ - Highest volume performer
+  TQQQ:
+    rsi_oversold: 28     # Decreased from 30 to 28 for stronger buy signals
+    rsi_overbought: 72   # Increased from 70 to 72 for stronger sell signals
+    mfi_oversold: 20
+    mfi_overbought: 80
+    volume_filter_threshold: 1.4  # Increased from 1.3 to 1.4 for higher quality signals
+    atr_stop_loss_multiplier: 2.8  # Slightly reduced from 3.0 to 2.8 for tighter stops
+    atr_trailing_stop_multiplier: 2.2  # Increased from 2.0 to 2.2 for more breathing room
+    atr_take_profit_multiplier: 3.2  # Increased from 3.0 to 3.2 for better profit potential
+    min_risk_reward_ratio: 2.0    # Higher risk-reward ratio for this volatile ETF
+
+  # Settings for SQQQ
+  SQQQ:
+    rsi_oversold: 28
+    rsi_overbought: 72
+    mfi_oversold: 20
+    mfi_overbought: 80
+    volume_filter_threshold: 1.4  # Increased from 1.3 to 1.4
+    atr_stop_loss_multiplier: 2.8  # Reduced from 3.0 to 2.8
+    atr_trailing_stop_multiplier: 2.2  # Increased from 2.0 to 2.2
+    atr_take_profit_multiplier: 3.2  # Increased from 3.0 to 3.2
+    min_risk_reward_ratio: 2.0    # Higher risk-reward ratio for this volatile ETF
+
+  # Settings for SPY (more conservative)
+  SPY:
+    rsi_oversold: 35  # Keep at 35 for more selective entries
+    rsi_overbought: 65
+    mfi_oversold: 25
+    mfi_overbought: 75
+    volume_filter_threshold: 1.1  # Increased from 1.0 to 1.1 for quality signals
+    atr_stop_loss_multiplier: 2.3  # Reduced from 2.5 to 2.3
+    atr_trailing_stop_multiplier: 2.0  # Increased from 1.8 to 2.0
+    atr_take_profit_multiplier: 2.3  # Reduced from 2.5 to 2.3 for faster profit taking
+    min_risk_reward_ratio: 1.2    # Lower risk-reward ratio for this less volatile ETF
+
+  # Settings for AAPL
+  AAPL:
+    rsi_oversold: 32  # Adjusted from 35 to 32
+    rsi_overbought: 68  # Adjusted from 65 to 68
+    mfi_oversold: 20  # Decreased from 25 to 20
+    mfi_overbought: 80  # Increased from 75 to 80
+    volume_filter_threshold: 1.2  # Increased from 1.1 to 1.2
+    atr_stop_loss_multiplier: 2.5  # Reduced from 2.7 to 2.5
+    atr_trailing_stop_multiplier: 2.1  # Increased from 1.9 to 2.1
+    atr_take_profit_multiplier: 2.5  # Reduced from 2.7 to 2.5
+    min_risk_reward_ratio: 1.3    # Moderate risk-reward ratio for this stock
+
+  # Settings for MSFT
+  MSFT:
+    rsi_oversold: 32
+    rsi_overbought: 68
+    mfi_oversold: 20
+    mfi_overbought: 80
+    volume_filter_threshold: 1.2
+    atr_stop_loss_multiplier: 2.5  # Reduced from 2.7 to 2.5
+    atr_trailing_stop_multiplier: 2.1  # Increased from 1.9 to 2.1
+    atr_take_profit_multiplier: 2.5  # Reduced from 2.7 to 2.5
+    min_risk_reward_ratio: 1.3    # Moderate risk-reward ratio for this stock
+
+  # Settings for GOOGL
+  GOOGL:
+    rsi_oversold: 32
+    rsi_overbought: 68
+    mfi_oversold: 20
+    mfi_overbought: 80
+    volume_filter_threshold: 1.2
+    atr_stop_loss_multiplier: 2.5  # Reduced from 2.7 to 2.5
+    atr_trailing_stop_multiplier: 2.1  # Increased from 1.9 to 2.1
+    atr_take_profit_multiplier: 2.5  # Reduced from 2.7 to 2.5
+    min_risk_reward_ratio: 1.3    # Moderate risk-reward ratio for this stock
+
+  # Settings for AMZN
+  AMZN:
+    rsi_oversold: 32
+    rsi_overbought: 68
+    mfi_oversold: 20
+    mfi_overbought: 80
+    volume_filter_threshold: 1.2
+    atr_stop_loss_multiplier: 2.5  # Reduced from 2.7 to 2.5
+    atr_trailing_stop_multiplier: 2.1  # Increased from 1.9 to 2.1
+    atr_take_profit_multiplier: 2.5  # Reduced from 2.7 to 2.5
+    min_risk_reward_ratio: 1.3    # Moderate risk-reward ratio for this stock
+
+  # Custom settings for forex (less sensitive to reduce whipsaws)
+  GBPUSD=X:
+    rsi_oversold: 33  # Adjusted from 35 to 33
+    rsi_overbought: 67  # Adjusted from 65 to 67
+    mfi_oversold: 22  # Adjusted from 25 to 22
+    mfi_overbought: 78  # Adjusted from 75 to 78
+    vwap_deviation_pct: 0.004  # Kept at 0.004 for forex
+    volume_filter_threshold: 1.0  # Kept at 1.0 for forex
+    atr_stop_loss_multiplier: 2.3  # Reduced from 2.5 to 2.3
+    atr_take_profit_multiplier: 2.4  # Increased from 2.2 to 2.4
+    min_risk_reward_ratio: 1.2    # Lower risk-reward ratio for forex
+
+# --- Backtesting Settings ---
+backtest_start: '2025-01-01'  # Extended backtest period
+backtest_end: '2025-04-22'    # Your customized backtest end date
+
+# --- Live Trading Settings ---
+live_trading_poll_interval_seconds: 60
+use_indicator_sell_signals: false  # Keep disabled to rely more on trailing stops
+trade_only_regular_hours: false  # Your customized setting for forex trading
