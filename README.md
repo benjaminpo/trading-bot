@@ -1,5 +1,8 @@
 #  Trading Bot for Leveraged ETFs
 
+![License](https://img.shields.io/badge/license-GPL%203.0-blue.svg)
+![Python](https://img.shields.io/badge/python-3.9%2B-green.svg)
+
 The trading bot implements multiple technical indicators and strategies for optimal trading decisions in both live and backtesting environments.
 
 ## Overview
