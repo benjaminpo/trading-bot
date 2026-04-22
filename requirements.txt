@@ -41,7 +41,7 @@ asyncio
 
 # Logging and error handling
 logging
-loguru>=0.7.0  # Better logging
+loguru>=0.7.3  # Better logging
 lazy-logging  # Lazy logging
 
 # Utilities
